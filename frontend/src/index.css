@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Fable 5 · Kanban — design system
+   A dark "mission-control" identity for a live, collaborative board.
+   Signature: a per-user color system (see lib/colors.ts) threaded
+   through presence, assignments, and the activity feed.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #0e1016;
+  --color-ink-2: #0b0d13;
+  --color-surface: #161923;
+  --color-surface-2: #1e222e;
+  --color-surface-3: #262b38;
+  --color-hover: #2b3140;
+  --color-border: #272c3a;
+  --color-border-strong: #3a4254;
+  --color-text: #e7e9f0;
+  --color-muted: #9aa0b3;
+  --color-faint: #676d81;
+
+  --color-primary: #7c6bf5;
+  --color-primary-bright: #a855f7;
+  --color-primary-soft: #211f3d;
+  --color-danger: #f0556a;
+  --color-danger-soft: #331821;
+  --color-warning: #f5b54a;
+  --color-success: #34d399;
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", monospace;
+
+  --radius-lg: 14px;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(124, 107, 245, 0.3);
+  --shadow-pop: 0 20px 60px -12px rgba(0, 0, 0, 0.7);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  /* Quiet, on-theme scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-3);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-strong);
+    background-clip: padding-box;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
+      transition-all duration-150 select-none disabled:opacity-50 disabled:pointer-events-none
+      whitespace-nowrap cursor-pointer;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-bright));
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 6px 16px -6px var(--color-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .btn-ghost {
+    @apply text-muted;
+    background: transparent;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-surface-3);
+    color: var(--color-text);
+  }
+  .btn-secondary {
+    background: var(--color-surface-3);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--color-hover);
+  }
+  .btn-danger {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-danger) 22%, transparent);
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center rounded-lg h-8 w-8 text-muted transition-colors cursor-pointer shrink-0;
+  }
+  .btn-icon:hover:not(:disabled) {
+    background: var(--color-surface-3);
+    color: var(--color-text);
+  }
+
+  .field {
+    @apply w-full rounded-lg px-3 py-2 text-sm text-text transition-colors;
+    background: var(--color-ink-2);
+    border: 1px solid var(--color-border);
+  }
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+  }
+
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+
+  .kbd {
+    @apply inline-flex items-center justify-center rounded-md px-1.5 min-w-[1.4rem] h-[1.4rem] text-[11px] font-mono;
+    background: var(--color-surface-3);
+    border: 1px solid var(--color-border-strong);
+    border-bottom-width: 2px;
+    color: var(--color-muted);
+  }
+}
+
+/* ── Command palette (cmdk) ──────────────────────────────── */
+[cmdk-group-heading] {
+  padding: 10px 8px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-faint);
+}
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 14px;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.cmdk-item[data-selected="true"] {
+  background: var(--color-surface-3);
+}
+.cmdk-item[data-selected="true"] svg {
+  color: var(--color-primary);
+}
+
+/* ── Motion ──────────────────────────────────────────────── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes presence-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.2);
+  }
+}
+@keyframes count-ping {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease both;
+}
+.animate-pop-in {
+  animation: pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-slide-up {
+  animation: slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aurora {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 40% at 20% 20%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 80% 30%, color-mix(in srgb, var(--color-primary-bright) 16%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 60% 90%, color-mix(in srgb, #3b82f6 14%, transparent), transparent 70%);
+  filter: blur(30px);
+  animation: aurora-drift 24s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .aurora {
+    animation: none;
+  }
+}
