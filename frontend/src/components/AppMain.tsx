@@ -1,10 +1,17 @@
 import { useEffect, useRef } from "react";
+import { Search } from "lucide-react";
 import { useStore } from "../store.ts";
 import { writeUrl } from "../App.tsx";
 import type { ParsedUrl } from "../lib/url.ts";
 import { TopBar } from "./TopBar.tsx";
 import { BoardView } from "./BoardView.tsx";
 import { CardModal } from "./CardModal.tsx";
+import { FilterBar } from "./FilterBar.tsx";
+import { CommandPalette } from "./CommandPalette.tsx";
+import { LabelManager, LabelsButton } from "./LabelManager.tsx";
+import { InviteButton } from "./InviteButton.tsx";
+import { MembersButton } from "./MembersButton.tsx";
+import { ActivityButton } from "./ActivityDrawer.tsx";
 import { LoadingBoard, LockedOutState, NoBoardsState } from "./EmptyStates.tsx";
 
 function isEditableTarget(el: EventTarget | null): boolean {
@@ -12,6 +19,32 @@ function isEditableTarget(el: EventTarget | null): boolean {
   if (!node) return false;
   const tag = node.tagName;
   return tag === "INPUT" || tag === "TEXTAREA" || node.isContentEditable;
+}
+
+function SearchButton() {
+  return (
+    <button
+      onClick={() => window.dispatchEvent(new CustomEvent("kanban:open-palette"))}
+      className="hidden h-8 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-[13px] text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink-2 focus-ring sm:inline-flex"
+      title="Command palette"
+    >
+      <Search size={15} />
+      <span className="hidden md:inline">Search…</span>
+      <kbd className="rounded bg-surface-3 px-1 text-[10.5px] font-semibold">⌘K</kbd>
+    </button>
+  );
+}
+
+function BoardActions() {
+  return (
+    <div className="flex items-center gap-1.5">
+      <SearchButton />
+      <LabelsButton />
+      <ActivityButton />
+      <MembersButton />
+      <InviteButton />
+    </div>
+  );
 }
 
 export function AppMain({ initial }: { initial: ParsedUrl }) {
@@ -32,7 +65,6 @@ export function AppMain({ initial }: { initial: ParsedUrl }) {
 
   const initRef = useRef(false);
 
-  // Apply the initial URL state once boards are known.
   useEffect(() => {
     if (initRef.current || !boardsReady) return;
     initRef.current = true;
@@ -52,12 +84,10 @@ export function AppMain({ initial }: { initial: ParsedUrl }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boardsReady]);
 
-  // Keep the URL in sync with the active board, open card, and filters.
   useEffect(() => {
     writeUrl(activeBoardId, openCardId);
   }, [activeBoardId, openCardId, filter]);
 
-  // Global keyboard: undo / redo (skipped while typing in a field).
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const mod = e.metaKey || e.ctrlKey;
@@ -83,11 +113,16 @@ export function AppMain({ initial }: { initial: ParsedUrl }) {
   else if (boardLoading || !data) body = <LoadingBoard />;
   else body = <BoardView />;
 
+  const showChrome = !!data && !lockedOut;
+
   return (
     <div className="flex h-full flex-col bg-canvas">
-      <TopBar />
+      <TopBar right={showChrome ? <BoardActions /> : undefined} />
+      {showChrome && <FilterBar />}
       <main className="min-h-0 flex-1">{body}</main>
       <CardModal />
+      <CommandPalette />
+      <LabelManager />
     </div>
   );
 }
