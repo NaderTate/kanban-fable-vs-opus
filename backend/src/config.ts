@@ -12,7 +12,7 @@ function req(name: string, fallback?: string): string {
 }
 
 export const config = {
-  port: Number(process.env.BACKEND_PORT ?? 3001),
+  port: Number(process.env.BACKEND_PORT ?? 4319),
   appUrl: req("APP_URL", "http://localhost:5173").replace(/\/$/, ""),
   dbPath: process.env.DB_PATH ?? "kanban.db",
   smtp: {

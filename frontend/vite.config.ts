@@ -10,11 +10,11 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       "/api": {
-        target: "http://localhost:3001",
+        target: "http://localhost:4319",
         changeOrigin: true,
       },
       "/ws": {
-        target: "ws://localhost:3001",
+        target: "ws://localhost:4319",
         ws: true,
         changeOrigin: true,
       },
