@@ -1,12 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Frontend runs on Vite's default port 5173 (matches APP_URL). API and WebSocket
-// calls are proxied to the backend on :3001 so relative URLs work in dev.
+// Frontend runs on 5174 so it can coexist with the sibling build (which uses
+// Vite's default 5173). APP_URL in .env matches this port so invite/@mention
+// deep links resolve correctly. Override with FRONTEND_PORT if needed.
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 5173,
+    port: Number(process.env.FRONTEND_PORT) || 5174,
     strictPort: true,
     proxy: {
       "/api": {

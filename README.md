@@ -36,23 +36,23 @@ bun run src/index.ts        # or: bun run start  (bun run dev for --watch)
 # → [kanban] backend listening on http://localhost:4319
 ```
 
-**Frontend** — Vite dev server on **port 5173** (Vite's default, matching
-`APP_URL`):
+**Frontend** — Vite dev server on **port 5174**:
 
 ```bash
 cd frontend
 bun run dev
-# → http://localhost:5173/
+# → http://localhost:5174/
 ```
 
-Then open **http://localhost:5173** and sign up — the first account is created
+Then open **http://localhost:5174** and sign up — the first account is created
 through the UI like any other. There are **no seeded accounts or demo logins**.
 
-> **Ports.** The frontend must stay on **5173** because `APP_URL` (used to build
-> invitation and @mention deep links) points there. The backend uses **4319**
-> (Vite proxies `/api` and `/ws` to it). Port 3001 was already occupied on the
-> build machine, so 4319 was chosen as a free port; override with
-> `BACKEND_PORT` if needed (and update `frontend/vite.config.ts`'s proxy target).
+> **Ports.** The frontend serves on **5174** and the backend on **4319** (Vite
+> proxies `/api` and `/ws` to it). 5174 was chosen over Vite's default 5173 so
+> this build can run alongside a sibling build already using 5173; `APP_URL` in
+> `.env` matches the frontend port so invitation/@mention deep links resolve
+> correctly. To run on a different port, set `FRONTEND_PORT` (and update
+> `APP_URL` to match) / `BACKEND_PORT`.
 
 ## Quality gate
 
