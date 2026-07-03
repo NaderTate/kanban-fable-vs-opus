@@ -14,8 +14,11 @@ const DUE_OPTIONS: { value: FilterState["due"]; label: string }[] = [
 export function FilterBar() {
   const filter = useStore((s) => s.filter);
   const setFilter = useStore((s) => s.setFilter);
-  const labels = useStore((s) => Object.values(s.data?.labels ?? {}));
-  const members = useStore((s) => Object.values(s.data?.members ?? {}));
+  // Select the stable maps; derive arrays in render to avoid new refs per call.
+  const labelsMap = useStore((s) => s.data?.labels);
+  const membersMap = useStore((s) => s.data?.members);
+  const labels = Object.values(labelsMap ?? {});
+  const members = Object.values(membersMap ?? {});
   const active = filterActive(filter);
 
   function toggleLabel(id: string) {

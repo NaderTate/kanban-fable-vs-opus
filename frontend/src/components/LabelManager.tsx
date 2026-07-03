@@ -43,7 +43,8 @@ export function LabelsButton() {
 }
 
 function LabelModal({ onClose }: { onClose: () => void }) {
-  const labels = useStore((s) => Object.values(s.data?.labels ?? {}));
+  const labelsMap = useStore((s) => s.data?.labels);
+  const labels = Object.values(labelsMap ?? {});
   const createLabel = useStore((s) => s.createLabel);
   const [name, setName] = useState("");
   const [color, setColor] = useState(PALETTE[0]!);
