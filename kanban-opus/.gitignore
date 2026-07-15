@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# env & secrets — never commit
+.env
+.env.*
+!.env.example
+
+# sqlite database + wal/shm
+*.db
+*.db-wal
+*.db-shm
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+
+# build output
+frontend/dist/
+backend/dist/
+
+# logs & misc
+*.log
+.DS_Store
+.vite/
+
+# test artifacts
+test-results/
+playwright-report/
+scratch/
