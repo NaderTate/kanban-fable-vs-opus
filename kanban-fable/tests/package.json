@@ -1,0 +1,8 @@
+{
+  "name": "kanban-tests",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

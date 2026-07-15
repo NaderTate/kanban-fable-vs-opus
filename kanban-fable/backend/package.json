@@ -1,0 +1,24 @@
+{
+  "name": "kanban-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --env-file=../.env run --watch src/index.ts",
+    "start": "bun --env-file=../.env run src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "fractional-indexing": "^3.2.0",
+    "nodemailer": "^6.9.16",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/nodemailer": "^6.4.17",
+    "@types/ws": "^8.5.13",
+    "@types/bun": "^1.1.14",
+    "typescript": "^5.7.3"
+  }
+}

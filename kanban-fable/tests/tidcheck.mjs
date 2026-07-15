@@ -1,0 +1,10 @@
+import * as t from "./lib.mjs";
+const b = await t.launch(); const p = await t.newUser(b);
+await t.signup(p, "T", `t+${Date.now()}@fable.test`, "boardpass123");
+await t.createBoard(p, "TID");
+await t.addColumn(p, "To Do");
+await p.waitForTimeout(300);
+console.log("column count:", await p.locator('[data-column-name="To Do"]').count());
+console.log("add-card testid count:", await p.locator('[data-testid=add-card]').count());
+console.log("add-card visible:", await p.locator('[data-testid=add-card]').first().isVisible());
+await b.close();

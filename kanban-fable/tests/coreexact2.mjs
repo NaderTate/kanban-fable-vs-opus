@@ -1,0 +1,15 @@
+import * as t from "./lib.mjs";
+const browser = await t.launch();
+const page = await t.newUser(browser);
+await t.signup(page, "Maya", `m2+${Date.now()}@fable.test`, "boardpass123");
+await t.createBoard(page, "PL2");
+await t.addColumn(page, "To Do");
+await t.addColumn(page, "Doing");
+await t.addColumn(page, "Done");
+console.log("cols", await t.columnCount(page));
+const sel = '[data-column-name="To Do"] [data-testid=add-card]';
+console.log("direct eval count:", await page.evaluate((s) => document.querySelectorAll(s).length, sel));
+console.log("eval-with-arg-click:", await page.evaluate((s) => { const el=document.querySelector(s); if(el){el.click();return "clicked";} return "notfound"; }, sel));
+await page.waitForTimeout(300);
+console.log("textarea after click:", await page.evaluate(() => document.querySelectorAll('[data-column-name="To Do"] textarea').length));
+await browser.close();
